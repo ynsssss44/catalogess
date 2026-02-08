@@ -1,0 +1,406 @@
+{
+    "name": "بارافارما",
+    "subtitle": "صيدليتك على الإنترنت في المغرب",
+    "products": [
+        {
+            "id": 500,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 501,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 502,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 503,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 504,
+            "name": "BIODERMA SEBIUM PORE...",
+            "price": 166.0,
+            "category": "Parapharmacie",
+            "description": "BIODERMA SEBIUM PORE...",
+            "image": "https://parapharma.ma/37147-home_default/bioderma-sebium-pore-refiner-concentre-30-ml-achete-bioderma-sebium-h2o-250ml-offert-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 505,
+            "name": "RACINE VITA TRAITEMENT...",
+            "price": 68.0,
+            "category": "Parapharmacie",
+            "description": "RACINE VITA TRAITEMENT...",
+            "image": "https://parapharma.ma/39184-home_default/racine-vita-traitement-intensif-anti-poux-et-lentes-pre-shampooing-achete-peigne-a-poux-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 506,
+            "name": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "price": 529.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "image": "https://parapharma.ma/44031-home_default/eucerin-anti-pigment-serum-duo-30ml-achete-hydro-protect-fluide-ultra-leger-spf-50-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 507,
+            "name": "PHOTOWHITE SERUM ACIDE...",
+            "price": 399.0,
+            "category": "Parapharmacie",
+            "description": "PHOTOWHITE SERUM ACIDE...",
+            "image": "https://parapharma.ma/44122-home_default/photowhite-serum-acide-hyaluronique-30ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 508,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 509,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 510,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 511,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 512,
+            "name": "BIODERMA SEBIUM PORE...",
+            "price": 166.0,
+            "category": "Parapharmacie",
+            "description": "BIODERMA SEBIUM PORE...",
+            "image": "https://parapharma.ma/37147-home_default/bioderma-sebium-pore-refiner-concentre-30-ml-achete-bioderma-sebium-h2o-250ml-offert-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 513,
+            "name": "RACINE VITA TRAITEMENT...",
+            "price": 68.0,
+            "category": "Parapharmacie",
+            "description": "RACINE VITA TRAITEMENT...",
+            "image": "https://parapharma.ma/39184-home_default/racine-vita-traitement-intensif-anti-poux-et-lentes-pre-shampooing-achete-peigne-a-poux-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 514,
+            "name": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "price": 529.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "image": "https://parapharma.ma/44031-home_default/eucerin-anti-pigment-serum-duo-30ml-achete-hydro-protect-fluide-ultra-leger-spf-50-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 515,
+            "name": "PHOTOWHITE SERUM ACIDE...",
+            "price": 399.0,
+            "category": "Parapharmacie",
+            "description": "PHOTOWHITE SERUM ACIDE...",
+            "image": "https://parapharma.ma/44122-home_default/photowhite-serum-acide-hyaluronique-30ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 516,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 517,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 518,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 519,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 520,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 521,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 522,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 523,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 524,
+            "name": "BIODERMA SEBIUM PORE...",
+            "price": 166.0,
+            "category": "Parapharmacie",
+            "description": "BIODERMA SEBIUM PORE...",
+            "image": "https://parapharma.ma/37147-home_default/bioderma-sebium-pore-refiner-concentre-30-ml-achete-bioderma-sebium-h2o-250ml-offert-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 525,
+            "name": "RACINE VITA TRAITEMENT...",
+            "price": 68.0,
+            "category": "Parapharmacie",
+            "description": "RACINE VITA TRAITEMENT...",
+            "image": "https://parapharma.ma/39184-home_default/racine-vita-traitement-intensif-anti-poux-et-lentes-pre-shampooing-achete-peigne-a-poux-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 526,
+            "name": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "price": 529.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "image": "https://parapharma.ma/44031-home_default/eucerin-anti-pigment-serum-duo-30ml-achete-hydro-protect-fluide-ultra-leger-spf-50-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 527,
+            "name": "PHOTOWHITE SERUM ACIDE...",
+            "price": 399.0,
+            "category": "Parapharmacie",
+            "description": "PHOTOWHITE SERUM ACIDE...",
+            "image": "https://parapharma.ma/44122-home_default/photowhite-serum-acide-hyaluronique-30ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 528,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 529,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 530,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 531,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 532,
+            "name": "BIODERMA SEBIUM PORE...",
+            "price": 166.0,
+            "category": "Parapharmacie",
+            "description": "BIODERMA SEBIUM PORE...",
+            "image": "https://parapharma.ma/37147-home_default/bioderma-sebium-pore-refiner-concentre-30-ml-achete-bioderma-sebium-h2o-250ml-offert-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 533,
+            "name": "RACINE VITA TRAITEMENT...",
+            "price": 68.0,
+            "category": "Parapharmacie",
+            "description": "RACINE VITA TRAITEMENT...",
+            "image": "https://parapharma.ma/39184-home_default/racine-vita-traitement-intensif-anti-poux-et-lentes-pre-shampooing-achete-peigne-a-poux-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 534,
+            "name": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "price": 529.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ANTI PIGMENT SÉRUM...",
+            "image": "https://parapharma.ma/44031-home_default/eucerin-anti-pigment-serum-duo-30ml-achete-hydro-protect-fluide-ultra-leger-spf-50-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 535,
+            "name": "PHOTOWHITE SERUM ACIDE...",
+            "price": 399.0,
+            "category": "Parapharmacie",
+            "description": "PHOTOWHITE SERUM ACIDE...",
+            "image": "https://parapharma.ma/44122-home_default/photowhite-serum-acide-hyaluronique-30ml.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 536,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 490.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44764-home_default/capiderma-lotion-energisante-anti-chute-150ml-achete-shampooing-anti-chute-energisant-offert.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 537,
+            "name": "CAPIDERMA OFFRE SPECIAL...",
+            "price": 395.0,
+            "category": "Parapharmacie",
+            "description": "CAPIDERMA OFFRE SPECIAL...",
+            "image": "https://parapharma.ma/44773-home_default/capiderma-offre-special-capiderma-capiwhite-soin-depigmentant-30-ml-capiderma-capisun-creme-teintee-50.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 538,
+            "name": "EUCERIN ECRAN ANTI PIGMENT...",
+            "price": 169.0,
+            "category": "Parapharmacie",
+            "description": "EUCERIN ECRAN ANTI PIGMENT...",
+            "image": "https://parapharma.ma/50973-home_default/eucerin-ecran-anti-pigment-spf50-50ml-achete-trousse-offerte-.webp",
+            "colors": [],
+            "inStock": true
+        },
+        {
+            "id": 539,
+            "name": "GUM DENTIFRICE MENTHE...",
+            "price": 102.0,
+            "category": "Parapharmacie",
+            "description": "GUM DENTIFRICE MENTHE...",
+            "image": "https://parapharma.ma/45705-home_default/gum-dentifrice-menthe-fraiche-aloe-vera-bio-lot-de-2-x-75-ml.webp",
+            "colors": [],
+            "inStock": true
+        }
+    ]
+}

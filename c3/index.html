@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوبل هوم | Noble Home - أثاث خشبي فاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <h1><i data-lucide="home" class="brand-icon"></i>نوبل هوم</h1>
+            <p>أثاث خشبي فاخر مصنوع يدويًا - لإضافة لمسة من الطبيعة لمنزلك</p>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h2>اصنع مساحتك الخاصة</h2>
+            <p>نقدم لك تصاميم فريدة من الأثاث الخشبي الصلب الذي يجمع بين الجودة العالية والجمال الطبيعي ليدوم لأجيال</p>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-container">
+        <div class="search-box">
+            <span class="search-icon"><i data-lucide="search"></i></span>
+            <input type="text" id="search-input" placeholder="ابحث عن طاولة، سرير، أو خزانة..." dir="rtl">
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="filters" id="category-list">
+        <button class="filter-btn active" onclick="window.app.setCategory('الكل')">الكل</button>
+        <button class="filter-btn" onclick="window.app.setCategory('طاولات')">طاولات</button>
+        <button class="filter-btn" onclick="window.app.setCategory('أرفف وتخزين')">أرفف وتخزين</button>
+        <button class="filter-btn" onclick="window.app.setCategory('غرف النوم')">غرف النوم</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- BOOKS GRID -->
+        <div id="books-grid" class="books-grid">
+            <!-- Books injected here -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-icon"><i data-lucide="package-search"></i></div>
+            <h3>لم نجد ما تبحث عنه</h3>
+            <p>جرب البحث عن قطع أثاث أخرى أو استعرض جميع المنتجات</p>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeModal()" title="إغلاق"><i data-lucide="x"></i></button>
+                <img id="modal-image" src="" alt="غلاف الكتاب" class="modal-image">
+                <div class="modal-header-text">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-category"></p>
+                    <p id="modal-price" class="modal-price-tag"></p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h3><i data-lucide="info" class="modal-label-icon"></i>تفاصيل المنتج</h3>
+                <p id="modal-description" class="modal-description"></p>
+
+                <div class="modal-colors-section">
+                    <h4><i data-lucide="palette"
+                            style="width: 18px; height: 18px; vertical-align: middle; margin-left: 8px;"></i>الألوان
+                        المتاحة</h4>
+                    <div id="modal-colors" class="modal-colors"></div>
+                </div>
+
+                <div class="modal-contact">
+                    <p>للطلب أو الاستفسار</p>
+                    <a href="tel:+212695969546" class="contact-link"><i data-lucide="phone"
+                            style="width: 18px; height: 18px; vertical-align: middle; margin-left: 8px;"></i>+212695969546</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 نوبل هوم - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script src="../shared/app.js"></script>
+    <script>
+        const els = {
+            grid: document.getElementById('books-grid'),
+            categoryList: document.getElementById('category-list'),
+            searchInput: document.getElementById('search-input'),
+            emptyState: document.getElementById('empty-state'),
+            modal: document.getElementById('book-modal'),
+            modalImg: document.getElementById('modal-image'),
+            modalCategory: document.getElementById('modal-category'),
+            modalTitle: document.getElementById('modal-title'),
+            modalPrice: document.getElementById('modal-price'),
+            modalDesc: document.getElementById('modal-description'),
+            modalColors: document.getElementById('modal-colors')
+        };
+
+        const app = new CatalogManager('c3', {
+            onCategoriesRender: (categories, current) => {
+                els.categoryList.innerHTML = categories.map(cat => `
+                    <button class="filter-btn ${cat === current ? 'active' : ''}" onclick="window.app.setCategory('${cat}')">
+                        ${cat}
+                    </button>
+                `).join('');
+            },
+            onRender: (products) => {
+                if (products.length === 0) {
+                    els.grid.style.display = 'none';
+                    els.emptyState.style.display = 'block';
+                } else {
+                    els.grid.style.display = 'grid';
+                    els.emptyState.style.display = 'none';
+                    els.grid.innerHTML = products.map((p, i) => `
+                        <div class="book-card" onclick="window.app.openModal(${p.id})" style="animation: fadeIn 0.5s ease-out ${i * 0.1}s backwards;">
+                            <div class="book-cover">
+                                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                                <span class="book-badge">${p.category}</span>
+                            </div>
+                            <div class="book-info">
+                                <div class="book-category">${p.category}</div>
+                                <h3 class="book-title">${p.name}</h3>
+                                <p class="book-description">${p.description}</p>
+                                <div class="book-colors">
+                                    ${(p.colors || []).map(color => `<span class="color-tag">${color}</span>`).join('')}
+                                </div>
+                                <div class="book-footer">
+                                    <span class="book-price">${app.formatPrice(p)}</span>
+                                    <button class="buy-btn">اطلب الآن</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+            onStateChange: (state) => {
+                const btns = els.categoryList.querySelectorAll('.filter-btn');
+                btns.forEach(btn => {
+                    btn.classList.toggle('active', btn.innerText.trim() === state.category);
+                });
+            }
+        });
+
+        window.app = app;
+
+        app.openModal = (id) => {
+            const product = app.getProduct(id);
+            if (!product) return;
+
+            els.modalImg.src = product.image;
+            els.modalCategory.textContent = product.category;
+            els.modalTitle.textContent = product.name;
+            els.modalPrice.textContent = app.formatPrice(product);
+            els.modalDesc.textContent = product.description;
+
+            els.modalColors.innerHTML = (product.colors || []).map(color =>
+                `<span class="modal-color-chip">${color}</span>`
+            ).join('');
+
+            els.modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        window.closeModal = () => {
+            els.modal.classList.remove('show');
+            document.body.style.overflow = '';
+        };
+
+        function setupEventListeners() {
+            els.searchInput.addEventListener('input', (e) => {
+                app.setSearch(e.target.value);
+            });
+
+            els.modal.addEventListener('click', (e) => {
+                if (e.target === els.modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && els.modal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
+        }
+
+        async function init() {
+            setupEventListeners();
+            await app.init();
+            lucide.createIcons();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

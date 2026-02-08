@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيور فيت - متجر المكملات الغذائية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon"><i data-lucide="activity"></i></div>
+                    <h1>بيور فيت</h1>
+                </div>
+                <div class="search-icon" id="search-toggle" title="بحث">
+                    <i data-lucide="search"></i>
+                </div>
+            </div>
+
+            <div class="search-box" id="search-container">
+                <input type="text" id="search-input" placeholder="ابحث عن المكملات والبروتينات...">
+            </div>
+
+            <div class="category-pills" id="category-list"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div id="skeleton-grid" class="product-grid">
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+        </div>
+        <div id="product-grid" class="product-grid" style="display: none;"></div>
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-icon"><i data-lucide="search-x"></i></div>
+            <p>لم يتم العثور على منتجات</p>
+            <button id="clear-search">مسح المرشحات</button>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content" id="modal-content">
+            <div class="modal-drag-handle"></div>
+            <button class="modal-close" id="close-modal" title="إغلاق"><i data-lucide="x"></i></button>
+            <img id="modal-img" alt="اسم المنتج" class="modal-image">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-category" id="modal-category">الفئة</div>
+                    <h2 class="modal-title" id="modal-title">اسم المنتج</h2>
+                </div>
+                <div class="modal-price" id="modal-price">0.00 د.م</div>
+            </div>
+            <p class="modal-description" id="modal-desc">الوصف</p>
+            <div class="modal-colors-section">
+                <label class="modal-colors-label">الألوان المتاحة</label>
+                <div class="color-tags" id="modal-colors"></div>
+            </div>
+            <button class="modal-cta">احصل على هذا المنتج</button>
+        </div>
+    </div>
+
+    <script src="../shared/app.js"></script>
+    <script>
+        const els = {
+            grid: document.getElementById('product-grid'),
+            categoryList: document.getElementById('category-list'),
+            searchToggle: document.getElementById('search-toggle'),
+            searchContainer: document.getElementById('search-container'),
+            searchInput: document.getElementById('search-input'),
+            emptyState: document.getElementById('empty-state'),
+            modal: document.getElementById('product-modal'),
+            backdrop: document.getElementById('modal-backdrop'),
+            closeBtn: document.getElementById('close-modal'),
+            modalImg: document.getElementById('modal-img'),
+            modalCategory: document.getElementById('modal-category'),
+            modalTitle: document.getElementById('modal-title'),
+            modalPrice: document.getElementById('modal-price'),
+            modalDesc: document.getElementById('modal-desc'),
+            modalColors: document.getElementById('modal-colors'),
+            clearSearch: document.getElementById('clear-search')
+        };
+
+        const app = new CatalogManager('c2', {
+            onCategoriesRender: (categories, current) => {
+                els.categoryList.innerHTML = categories.map(cat => `
+                    <button class="category-pill ${cat === current ? 'active' : ''}" onclick="window.app.setCategory('${cat}')">
+                        ${cat}
+                    </button>
+                `).join('');
+            },
+            onRender: (products) => {
+                if (products.length === 0) {
+                    els.grid.style.display = 'none';
+                    els.emptyState.style.display = 'block';
+                } else {
+                    els.grid.style.display = 'grid';
+                    els.emptyState.style.display = 'none';
+                    els.grid.innerHTML = products.map((p, i) => `
+                        <div class="product-card" onclick="window.app.openModal(${p.id})" style="animation: fadeIn 0.5s ease-out ${i * 0.1}s backwards;">
+                            <img src="${p.image}" alt="${p.name}" class="product-image" loading="lazy">
+                            <div class="product-info">
+                                <div class="product-category">${p.category}</div>
+                                <div class="product-name">${p.name}</div>
+                                <div class="product-price">${app.formatPrice(p)}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+            onStateChange: (state) => {
+                const btns = els.categoryList.querySelectorAll('.category-pill');
+                btns.forEach(btn => {
+                    btn.classList.toggle('active', btn.innerText.trim() === state.category);
+                });
+            }
+        });
+
+        window.app = app;
+
+        app.openModal = (id) => {
+            const product = app.getProduct(id);
+            if (!product) return;
+
+            els.modalImg.src = product.image;
+            els.modalCategory.textContent = product.category;
+            els.modalTitle.textContent = product.name;
+            els.modalPrice.textContent = app.formatPrice(product);
+            els.modalDesc.textContent = product.description;
+
+            els.modalColors.innerHTML = (product.colors || []).map(color =>
+                `<span class="color-tag">${color}</span>`
+            ).join('');
+
+            els.modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeModal() {
+            els.modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function setupEventListeners() {
+            els.searchToggle.addEventListener('click', () => {
+                els.searchContainer.classList.toggle('active');
+                if (els.searchContainer.classList.contains('active')) {
+                    els.searchInput.focus();
+                }
+            });
+
+            els.searchInput.addEventListener('input', (e) => {
+                app.setSearch(e.target.value);
+            });
+
+            els.closeBtn.addEventListener('click', closeModal);
+            els.backdrop.addEventListener('click', closeModal);
+            els.clearSearch.addEventListener('click', () => {
+                els.searchInput.value = '';
+                els.searchContainer.style.display = 'none';
+                app.setSearch('');
+                app.setCategory(app.allCategoryName);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && els.modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        async function init() {
+            setupEventListeners();
+            await app.init();
+            lucide.createIcons();
+
+            setTimeout(() => {
+                document.getElementById('skeleton-grid').style.display = 'none';
+                if (app.filtered.length > 0) {
+                    els.grid.style.display = 'grid';
+                }
+            }, 700);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

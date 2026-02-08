@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بارافارما - صيدليتك على الإنترنت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon"><i data-lucide="plus-circle"></i></span>
+                <span>بارافارما</span>
+            </div>
+            <div class="header-controls">
+                <button class="control-btn" id="search-toggle" title="بحث"><i data-lucide="search"></i></button>
+                <button class="control-btn" title="المفضلة"><i data-lucide="heart"></i></button>
+            </div>
+        </div>
+        <div class="tab-nav no-scrollbar" id="category-list"></div>
+        <div class="search-container" id="search-container">
+            <input type="text" id="search-input" class="search-input" placeholder="اعثر على عافيتك...">
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <div id="skeleton-grid" class="product-grid">
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+            <div>
+                <div class="skeleton-image"></div>
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+            </div>
+        </div>
+        <div id="product-grid" class="product-grid" style="display: none;"></div>
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-leaf"><i data-lucide="wind"></i></div>
+            <p>لم توجد منتجات تطابق بحثك</p>
+            <button id="clear-search">إعادة تعيين المرشحات</button>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-image-area">
+                <img id="modal-img" src="" alt="" class="modal-image">
+                <button class="modal-close" id="modal-close" title="إغلاق"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-cat" id="modal-category">الفئة</div>
+                <h2 class="modal-title" id="modal-title">اسم المنتج</h2>
+                <div class="modal-price" id="modal-price">0.00 د.م</div>
+                <p class="modal-desc" id="modal-desc">الوصف</p>
+                <label class="modal-label">الألوان المتاحة</label>
+                <div class="color-grid" id="modal-colors"></div>
+                <button class="modal-btn">أضف إلى سلة التسوق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/app.js"></script>
+    <script>
+        const els = {
+            grid: document.getElementById('product-grid'),
+            categoryList: document.getElementById('category-list'),
+            searchToggle: document.getElementById('search-toggle'),
+            searchContainer: document.getElementById('search-container'),
+            searchInput: document.getElementById('search-input'),
+            emptyState: document.getElementById('empty-state'),
+            modal: document.getElementById('modal'),
+            backdrop: document.getElementById('modal-backdrop'),
+            closeBtn: document.getElementById('modal-close'),
+            modalImg: document.getElementById('modal-img'),
+            modalCategory: document.getElementById('modal-category'),
+            modalTitle: document.getElementById('modal-title'),
+            modalPrice: document.getElementById('modal-price'),
+            modalDesc: document.getElementById('modal-desc'),
+            modalColors: document.getElementById('modal-colors'),
+            clearSearch: document.getElementById('clear-search')
+        };
+
+        const app = new CatalogManager('c5', {
+            onCategoriesRender: (categories, current) => {
+                els.categoryList.innerHTML = categories.map(cat => `
+                    <div class="tab ${cat === current ? 'active' : ''}" onclick="window.app.setCategory('${cat}')">${cat}</div>
+                `).join('');
+            },
+            onRender: (products) => {
+                if (products.length === 0) {
+                    els.grid.style.display = 'none';
+                    els.emptyState.style.display = 'block';
+                } else {
+                    els.grid.style.display = 'grid';
+                    els.emptyState.style.display = 'none';
+                    els.grid.innerHTML = products.map((p, i) => `
+                        <div class="product-card" onclick="window.app.openModal(${p.id})" style="animation: fadeIn 0.5s ease-out ${i * 0.1}s backwards;">
+                            <div style="position: relative;">
+                                <img src="${p.image}" alt="${p.name}" class="product-image" loading="lazy">
+                                ${!p.inStock ? '<div class="product-badge">Coming Soon</div>' : ''}
+                            </div>
+                            <div class="product-info">
+                                <div class="product-tag">${p.category}</div>
+                                <h3 class="product-name">${p.name}</h3>
+                                <div class="product-price">${app.formatPrice(p)}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+            onStateChange: (state) => {
+                const btns = els.categoryList.querySelectorAll('.tab');
+                btns.forEach(btn => {
+                    btn.classList.toggle('active', btn.innerText.trim() === state.category);
+                });
+            }
+        });
+
+        window.app = app;
+
+        app.openModal = (id) => {
+            const product = app.getProduct(id);
+            if (!product) return;
+
+            els.modalImg.src = product.image;
+            els.modalCategory.textContent = product.category;
+            els.modalTitle.textContent = product.name;
+            els.modalPrice.textContent = app.formatPrice(product);
+            els.modalDesc.textContent = product.description;
+            els.modalColors.innerHTML = (product.colors || []).map(c => `<div class="color-item">${c}</div>`).join('');
+
+            els.modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        function closeModal() {
+            els.modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function setupListeners() {
+            els.searchToggle.addEventListener('click', () => {
+                els.searchContainer.classList.toggle('show');
+                if (els.searchContainer.classList.contains('show')) els.searchInput.focus();
+            });
+
+            els.searchInput.addEventListener('input', (e) => {
+                app.setSearch(e.target.value);
+            });
+
+            els.closeBtn.addEventListener('click', closeModal);
+            els.backdrop.addEventListener('click', closeModal);
+            els.clearSearch.addEventListener('click', () => {
+                els.searchInput.value = '';
+                els.searchContainer.classList.remove('show');
+                app.setSearch('');
+                app.setCategory(app.allCategoryName);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && els.modal.classList.contains('active')) closeModal();
+            });
+        }
+
+        async function init() {
+            setupListeners();
+            await app.init();
+            lucide.createIcons();
+
+            setTimeout(() => {
+                document.getElementById('skeleton-grid').style.display = 'none';
+                if (app.filtered.length > 0) {
+                    els.grid.style.display = 'grid';
+                }
+            }, 700);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

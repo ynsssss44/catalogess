@@ -1,0 +1,6 @@
+.vscode/
+node_modules/
+.DS_Store
+*.pyc
+__pycache__/
+c5/extract_c5.py

@@ -1,0 +1,192 @@
+{
+    "name": "أتيليه لوكس",
+    "subtitle": "الأزياء الفاخرة",
+    "products": [
+        {
+            "id": 401,
+            "name": "VASSARI FLEECE VEST",
+            "price": 373.0,
+            "description": "قطعة فاخرة من VASSARI FLEECE VEST - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/1616573634617.jpg?v=1763844129&width=800",
+            "category": "كنزات ومعاطف",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 402,
+            "name": "JACQUARD QUARTER ZIP",
+            "price": 350.0,
+            "description": "قطعة فاخرة من JACQUARD QUARTER ZIP - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/dd9e7767-ba51-498e-9fb3-907ecb5a4abb.jpg?v=1764311748&width=800",
+            "category": "مجموعة عصرية",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4",
+                "لون 5"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 403,
+            "name": "TURTLENECK PULLOVER",
+            "price": 466.0,
+            "description": "قطعة فاخرة من TURTLENECK PULLOVER - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/7faa1502-acff-445c-986c-f7b915a6914a.jpg?v=1765273085&width=800",
+            "category": "كنزات ومعاطف",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4",
+                "لون 5",
+                "لون 6",
+                "لون 7",
+                "لون 8",
+                "لون 9",
+                "لون 10"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 404,
+            "name": "SIGNATURE POLO",
+            "price": 326.0,
+            "description": "قطعة فاخرة من SIGNATURE POLO - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/Capture_5d069557-027c-45b2-bb6f-dec7a571d113.png?v=1739322633&width=590",
+            "category": "قمصان وبولو",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 405,
+            "name": "AUTUMN LAPEL POLO SWEATER",
+            "price": 466.0,
+            "description": "قطعة فاخرة من AUTUMN LAPEL POLO SWEATER - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/da039daf-681c-4290-bc12-5dd927fca182.jpg?v=1739322654&width=800",
+            "category": "كنزات ومعاطف",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 406,
+            "name": "QUARTER ZIP SWEATER",
+            "price": 420.0,
+            "description": "قطعة فاخرة من QUARTER ZIP SWEATER - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/2321d180-06f9-467d-b1da-e59ce798442f.jpg?v=1739322711&width=800",
+            "category": "كنزات ومعاطف",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 407,
+            "name": "CASUAL ZIP-UP SWEATER",
+            "price": 420.0,
+            "description": "قطعة فاخرة من CASUAL ZIP-UP SWEATER - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/Untitleddesign_38.png?v=1699486751&width=1080",
+            "category": "كنزات ومعاطف",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4",
+                "لون 5"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 408,
+            "name": "MATTEO V-NECK POLO",
+            "price": 373.0,
+            "description": "قطعة فاخرة من MATTEO V-NECK POLO - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/ba38d3d3-07ae-4d3b-923e-6e42238ea781.jpg?v=1760646987&width=800",
+            "category": "قمصان وبولو",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 409,
+            "name": "MEN'S CLASSIC POLO",
+            "price": 271.0,
+            "description": "قطعة فاخرة من MEN'S CLASSIC POLO - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/ec28cbe5-6a2c-4a7e-84c8-0f58dc68a465.jpg?v=1739322724&width=800",
+            "category": "قمصان وبولو",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4",
+                "لون 5",
+                "لون 6"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 410,
+            "name": "SLIM FIT PANTS",
+            "price": 420.0,
+            "description": "قطعة فاخرة من SLIM FIT PANTS - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/278806e9-71e2-4c8b-91c4-fba0778bdf01.jpg?v=1739322665&width=800",
+            "category": "سراويل",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 411,
+            "name": "ALESSANDRO PANTS",
+            "price": 420.0,
+            "description": "قطعة فاخرة من ALESSANDRO PANTS - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/Untitleddesign_30_beba5dc7-a9cc-4882-bd28-97159642cd98.png?v=1739051659&width=1080",
+            "category": "سراويل",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3"
+            ],
+            "inStock": true
+        },
+        {
+            "id": 412,
+            "name": "STAND COLLAR SHORT SLEEVE",
+            "price": 233.0,
+            "description": "قطعة فاخرة من STAND COLLAR SHORT SLEEVE - صممت بعناية فائقة باستخدام أفضل المواد لتوفير الراحة والأناقة المطلقة.",
+            "image": "https://esandrovale.com/cdn/shop/files/Untitleddesign-2025-03-22T153428.613.png?v=1742675672&width=1080",
+            "category": "قمصان وبولو",
+            "colors": [
+                "لون 1",
+                "لون 2",
+                "لون 3",
+                "لون 4",
+                "لون 5"
+            ],
+            "inStock": true
+        }
+    ]
+}
